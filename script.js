@@ -120,3 +120,18 @@ $("#langs").innerHTML = LANGUAGES.map(([name, level]) => `<li>${name}<small>${le
   new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was && !still) draw(); }).observe(canvas);
 })();
 
+// ---------------------------------------------------------------- the cat watches the butterfly
+(() => {
+  const fly = document.querySelector(".butterfly");
+  const cat = document.querySelector(".cat");
+  if (!fly || !cat || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const pupils = cat.querySelectorAll(".pupil");
+  function look() {
+    const f = fly.getBoundingClientRect(), c = cat.getBoundingClientRect();
+    const dx = f.x + f.width / 2 - (c.x + c.width * .52), dy = f.y + f.height / 2 - (c.y + c.height * .35);
+    const len = Math.hypot(dx, dy) || 1;
+    pupils.forEach((p) => { p.style.transform = `translate(${(dx / len) * 1.6}px, ${(dy / len) * 1.1}px)`; });
+    requestAnimationFrame(look);
+  }
+  look();
+})();
