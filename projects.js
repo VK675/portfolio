@@ -1,10 +1,12 @@
 // Project data, shared by index.html and project.html.
-// `id` = short name for the project page link. No `image` → the emoji is shown on the `cover` gradient. `status` adds a badge.
+// `id` = short name for the project page link. `blurb` = the one line on the home page tile.
+// No `image` → the tile shows the stack's icons instead. `status` ("In progress", "Private repo") replaces "Live".
 const PROJECTS = [
   {
     id: "sunny", // used in project.html?id=sunny
     title: "Sunny",
     category: "Solar panel sizing platform",
+    blurb: "Sizes solar panels for your roof and your budget.", // one line on the home page tile
     stack: "JavaScript, Supabase, PostgreSQL, Vercel",
     image: "img/sunny.jpg",
     cover: "linear-gradient(135deg, #2c2c2e, #0a0a0a)",
@@ -15,6 +17,7 @@ const PROJECTS = [
     id: "escotech",
     title: "EscoTech",
     category: "Android app for my school",
+    blurb: "An Android app for my school.",
     stack: "Kotlin, Firebase, Android",
     emoji: "📱",
     cover: "linear-gradient(135deg, #2c2c2e, #0a0a0a)",
@@ -26,8 +29,9 @@ const PROJECTS = [
     id: "eu-explorer",
     title: "EU Explorer",
     category: "Interactive 3D globe of the EU — facts, culture & quiz",
+    blurb: "A 3D globe of the European Union: open a country, read its facts, take the quiz.",
     stack: "React, Three.js, WebGL",
-    image: "img/europe-explorer.png",
+    image: "img/web-eu-explorer.jpg",
     cover: "linear-gradient(135deg, #2c2c2e, #0a0a0a)",
     github: "https://github.com/VK675/EUProject",
     demo: "https://euproject67.netlify.app/",
@@ -36,6 +40,7 @@ const PROJECTS = [
     id: "yummly",
     title: "Yummly",
     category: "Recipe app",
+    blurb: "A recipe app for Windows.",
     stack: "C#, WinForms, SQLite",
     image: "img/yummly.jpg",
     emoji: "🍜",
@@ -48,6 +53,7 @@ const PROJECTS = [
     id: "pipilabu",
     title: "PiPiLaBu",
     category: "English learning app for kids",
+    blurb: "English for kids, on the desktop.",
     stack: "Electron, JavaScript, Ollama",
     image: "img/Pipilabu.png",
     cover: "linear-gradient(135deg, #2c2c2e, #0a0a0a)",
@@ -59,8 +65,9 @@ const PROJECTS = [
     id: "tutoria-trip",
     title: "Tutoria_Trip",
     category: "School trip website with a shared photo album",
+    blurb: "Our class trip to Porto, with a shared photo album.",
     stack: "HTML, CSS, JavaScript, Firebase",
-    image: "img/PortoTrip.png",
+    image: "img/web-tutoria-trip.jpg",
     cover: "linear-gradient(135deg, #2c2c2e, #0a0a0a)",
     status: "Done",
     github: "https://github.com/VK675/Tutoria_Project",
@@ -70,6 +77,7 @@ const PROJECTS = [
     id: "folio",
     title: "Folio",
     category: "Android book reader & audiobook player",
+    blurb: "A book reader and audiobook player.",
     stack: "Kotlin, Jetpack Compose, Media3",
     image: "img/folio.webp",
     cover: "linear-gradient(135deg, #2c2c2e, #0a0a0a)",
@@ -83,8 +91,9 @@ const PROJECTS = [
     id: "escomusic",
     title: "EscoMusic",
     category: "School website where every class shares its favourite music",
+    blurb: "Every class at school shares its favourite songs.",
     stack: "HTML, CSS, JavaScript, Firebase, YouTube API",
-    image: "img/escomusic.webp",
+    image: "img/web-escomusic.jpg",
     cover: "linear-gradient(135deg, #2c2c2e, #0a0a0a)",
     status: "Done",
     github: "", // repo is private
@@ -94,8 +103,9 @@ const PROJECTS = [
     id: "sweetdreams",
     title: "SweetDreams",
     category: "Website for a fictional company that sells sweets and desserts",
+    blurb: "A website for a made-up dessert shop.",
     stack: "HTML, CSS, JavaScript, localStorage",
-    image: "img/sweetdreams.webp",
+    image: "img/web-sweetdreams.jpg",
     cover: "linear-gradient(135deg, #2c2c2e, #0a0a0a)",
     status: "Done",
     github: "https://github.com/VK675/SweetWorld",
