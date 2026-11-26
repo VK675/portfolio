@@ -83,3 +83,40 @@ $("#pyramid").innerHTML = PYRAMID.map((row, i) => `
 
 $("#langs").innerHTML = LANGUAGES.map(([name, level]) => `<li>${name}<small>${level}</small></li>`).join("");
 
+// ---------------------------------------------------------------- the night sea
+// Tiny glowing dots drift and twinkle behind the hero, like plankton or a whale shark's spots.
+// Still under reduced motion; paused when the hero is off screen.
+(() => {
+  const canvas = document.querySelector(".sea");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let w, h, dots, running = true;
+  function size() {
+    const r = devicePixelRatio || 1;
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * r; canvas.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+    const n = Math.round(Math.min(120, (w * h) / 9000));
+    dots = Array.from({ length: n }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: Math.random() * 1.4 + .3, a: Math.random() * .6 + .15,
+      vx: (Math.random() - .5) * .12, vy: -(Math.random() * .18 + .03),
+      t: Math.random() * Math.PI * 2,
+    }));
+  }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (const d of dots) {
+      if (!still) { d.x += d.vx; d.y += d.vy; d.t += .02; if (d.y < -4) { d.y = h + 4; d.x = Math.random() * w; } }
+      const a = d.a * (.6 + .4 * Math.sin(d.t));
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(190, 215, 255, ${a})`; ctx.shadowColor = "rgba(168, 204, 255, .9)"; ctx.shadowBlur = 8;
+      ctx.fill();
+    }
+    if (!still && running) requestAnimationFrame(draw);
+  }
+  size(); draw();
+  addEventListener("resize", () => { size(); if (still) draw(); });
+  new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was && !still) draw(); }).observe(canvas);
+})();
+
