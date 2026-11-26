@@ -1,164 +1,102 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Valerii Kravchenko — Student Developer</title>
-  <meta name="description" content="Portfolio of Valerii Kravchenko, 16-year-old Ukrainian, student-developer based in Torres Vedras, Portugal." />
-  <meta name="theme-color" content="#f5f5f7" />
-  <link rel="icon" type="image/svg+xml" href="logo.svg" />
-  <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="fonts.css" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valerii Kravchenko: student developer in Torres Vedras</title>
+<meta name="description" content="Portfolio of a 16-year-old PSI student at ESCO: websites, Android apps and desktop software. Nine projects, five of them live.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Valerii Kravchenko: student developer">
+<meta property="og:description" content="Websites, Android apps and desktop software. Nine projects, five of them live.">
+<meta name="theme-color" content="#04070f">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+<a class="skip" href="#work">Skip to the projects</a>
 
-  <header class="header glass">
-    <a href="#top" class="brand" aria-label="Valerii Kravchenko — home"><img src="logo.svg" alt="" width="40" height="40" /></a>
-    <a href="#" class="header-mail" data-email></a>
-    <nav>
-      <a href="#skills" class="hover-link"><span data-text="SKILLS">SKILLS</span></a>
-      <a href="#work" class="hover-link"><span data-text="WORK">WORK</span></a>
-      <a href="#contact" class="hover-link"><span data-text="CONTACT">CONTACT</span></a>
-    </nav>
-  </header>
+<header class="nav"><div class="wrap">
+  <a class="nav-name" href="#top"><img src="logo.svg" alt="" width="24" height="24">Valerii Kravchenko</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#tools">Tools</a></nav>
+  <a class="pill pill--sm" href="#" data-email-link>Email me</a>
+</div></header>
 
-  <aside class="socials" id="socials"></aside>
-  <a href="#contact" class="hire-btn glass">Looking for internship <span>↗</span></a>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="eyebrow">Student developer · Torres Vedras, Portugal</p>
+      <h1 id="hero-h">Valerii Kravchenko.</h1>
+      <p class="sub">I build websites, Android apps and desktop software. <b>Nine projects so far, five of them live.</b></p>
+      <div class="ctas"><a class="pill" href="#work">See the work</a><a class="link" href="#" data-email-link>Email me</a></div>
+    </div>
+    <!-- the lineup: real screenshots in device frames -->
+    <div class="lineup" aria-hidden="true">
+      <div class="win win--left"><div class="chrome"><i></i><i></i><i></i><span>escomusic.vercel.app</span></div><img src="img/web-escomusic.jpg" alt="" width="1600" height="840"></div>
+      <div class="win win--right"><div class="chrome"><i></i><i></i><i></i><span>sunny06.vercel.app</span></div><img src="img/sunny.jpg" alt="" width="1120" height="700"></div>
+      <div class="win win--main"><div class="chrome"><i></i><i></i><i></i><span>euproject67.netlify.app</span></div><img src="img/web-eu-explorer.jpg" alt="" width="1600" height="840" fetchpriority="high"></div>
+      <div class="phone"><div class="screen"><img src="img/folio.webp" alt="" width="380" height="253"><div class="app">Folio<small>Android · in progress</small></div></div></div>
+    </div>
+  </section>
 
-  <main id="top">
-    <section class="landing">
-      <div class="landing-intro">
-        <h2>Hello! I'm</h2>
-        <h1>VALERII<br />KRAVCHENKO</h1>
-        <p class="landing-sub">16-year-old Ukrainian, student based in Torres Vedras, Portugal.</p>
-        <div class="landing-actions">
-          <a href="#work" class="pill-btn">See my projects ↓</a>
-          <a href="#" class="ghost-btn glass" data-github target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="head"><h2 id="work-h">The work. <span>All nine.</span></h2><p>Every project with its screenshot, the stack and a link. Five of them are live right now.</p></div>
+      <!-- script.js writes the tiles from projects.js -->
+      <div class="bento" id="bento"></div>
+    </div>
+  </section>
+
+  <div class="numbers"><div class="wrap">
+    <div><b>9</b><span>projects built</span></div>
+    <div><b>5</b><span>live on the web</span></div>
+    <div><b>5</b><span>languages spoken</span></div>
+    <div><b>2025</b><span>first line of code</span></div>
+  </div></div>
+
+  <section class="section about" id="about" aria-labelledby="about-h">
+    <div class="wrap about-grid">
+      <div>
+        <h2 id="about-h">About me.</h2>
+        <p>I'm <b>16, from Ukraine</b>, and I study programming (PSI) at ESCO in Torres Vedras.</p>
+        <p>I came to Portugal speaking <b>no Portuguese and no English</b>. Now I study, code and work in both.</p>
+        <p>I'm looking for an <b>internship</b> where I can build real things with a real team.</p>
+        <ul class="langs" id="langs" aria-label="Languages I speak"></ul>
       </div>
-
-      <div class="id-wrap">
-        <div class="id-back" aria-hidden="true">
-          <div class="id-back-logo">
-            <span class="id-cert">CERTIFIED</span>
-            <span class="id-script">Developer!</span>
-          </div>
-          <img class="id-mono" src="logo.svg" alt="" />
-        </div>
-
-        <article class="id-card" id="id-card" aria-label="Developer ID card">
-          <span class="id-shine" aria-hidden="true"></span>
-          <div class="id-grid">
-            <div class="id-left">
-              <div class="id-photo">
-                <img src="img/avatar.jpg" alt="Valerii Kravchenko" width="160" height="190" />
-              </div>
-              <div class="id-socials">
-                <a href="#" data-github target="_blank" rel="noopener"><span class="ico ico-gh"></span>@VK675</a>
-                <a href="#" data-linkedin target="_blank" rel="noopener"><span class="ico ico-li"></span>Valerii Kravchenko</a>
-              </div>
-              <span class="id-bar" aria-hidden="true"></span>
-              <p class="id-slogan">STUDY, BUILD. REPEAT!</p>
-            </div>
-
-            <div class="id-right">
-              <div class="id-logo">
-                <span class="id-cert">CERTIFIED</span>
-                <span class="id-script">Developer!</span>
-              </div>
-              <dl class="id-fields">
-                <div><dd>Valerii Kravchenko</dd><dt>Name</dt></div>
-                <div><dd>Ukrainian <i class="flag flag-ua"></i></dd><dt>Nationality</dt></div>
-                <div><dd>Torres Vedras, PT</dd><dt>Based in</dt></div>
-                <div><dd>Student · Developer</dd><dt>Role</dt></div>
-              </dl>
-              <p class="id-since">CODING SINCE 2025</p>
-              <div class="id-icons" aria-hidden="true">
-                <span><img src="icons/javascript-plain.svg" alt="" /></span>
-                <span><img src="icons/csharp-plain.svg" alt="" /></span>
-                <span><img src="icons/kotlin-plain.svg" alt="" /></span>
-              </div>
-              <div class="id-barcode" aria-hidden="true"></div>
-              <p class="id-fine">HTML CSS JAVASCRIPT NODE.JS C# .NET KOTLIN FIREBASE SUPABASE</p>
-            </div>
-          </div>
-        </article>
+      <!-- the developer pass, in the style of a wallet card -->
+      <div class="pass" role="img" aria-label="Developer pass: Valerii Kravchenko, student developer, based in Torres Vedras, looking for an internship, coding since 2025. QR code to github.com/VK675.">
+        <div class="pass-top"><img src="logo.svg" alt="" width="30" height="30"><span>Developer Pass</span><span class="pass-since">VALID FROM<b>2025</b></span></div>
+        <div class="pass-main"><div><div class="lbl">Name</div><div class="big">Valerii<br>Kravchenko</div></div><div class="pass-av"><img src="img/avatar.jpg" alt="" width="159" height="159"></div></div>
+        <div class="pass-row"><div><div class="lbl">Role</div><div class="val">Student developer</div></div><div><div class="lbl">Based in</div><div class="val">Torres Vedras</div></div><div><div class="lbl">Looking for</div><div class="val">Internship</div></div></div>
+        <div class="pass-qr"><img src="img/qr-github.svg" alt="" width="126" height="126"><small>github.com/VK675</small></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="work" class="work">
-      <div class="work-sticky">
-        <div class="container">
-          <h2 class="section-title">My <span class="accent">Work</span></h2>
-        </div>
-        <div class="work-track" id="work-track"></div>
-      </div>
-    </section>
+  <section class="section" id="tools" aria-labelledby="tools-h">
+    <div class="wrap">
+      <div class="head"><h2 id="tools-h">Tools. <span>From the ground up.</span></h2><p>The base first: languages and Git. Then frameworks and data, then mobile and cloud. Everything ships on Vercel.</p></div>
+      <!-- script.js writes the pyramid from PYRAMID -->
+      <div class="pyramid" id="pyramid"></div>
+    </div>
+  </section>
 
-    <section class="whatido">
-      <div class="container whatido-flex">
-        <h2 class="whatido-title split-chars">W<span class="it">HAT</span><br />I <span class="accent">DO</span></h2>
-        <div class="what-boxes" id="what-boxes"></div>
-      </div>
-    </section>
+  <section class="close" id="contact" aria-labelledby="close-h">
+    <div class="wrap">
+      <h2 id="close-h">Let's build something.</h2>
+      <p>Open to an internship. I reply by email.</p>
+      <div class="ctas"><a class="pill" href="#" data-email-link>Email me</a><a class="link" href="#" data-github target="_blank" rel="noopener">See my GitHub</a></div>
+    </div>
+  </section>
+</main>
 
-    <section class="career">
-      <div class="container">
-        <h2 class="section-title split">My journey <span class="accent">&amp;</span><br />education</h2>
-        <div class="career-wrap">
-          <div class="career-line"><span class="career-dot"></span></div>
-          <div id="career-list"></div>
-        </div>
-      </div>
-    </section>
+<footer class="footer"><div class="wrap">
+  <span>© <span id="year">2026</span> Valerii Kravchenko · No cookies, no trackers.</span>
+  <span class="footer-links"><a href="#" data-linkedin target="_blank" rel="noopener">LinkedIn</a><a href="#" data-github target="_blank" rel="noopener">GitHub</a><a href="privacy.html">Privacy</a></span>
+</div></footer>
 
-    <section id="skills" class="skills">
-      <div class="container">
-        <h2 class="section-title center split">My <span class="accent">Skills</span></h2>
-        <div class="skill-tabs glass" role="tablist">
-          <button role="tab" aria-selected="true" aria-controls="tab-hard" id="t-hard">Hard skills</button>
-          <button role="tab" aria-selected="false" aria-controls="tab-soft" id="t-soft">Soft skills</button>
-          <button role="tab" aria-selected="false" aria-controls="tab-lang" id="t-lang">Languages</button>
-        </div>
-
-        <div class="skill-panel" id="tab-hard" role="tabpanel" aria-labelledby="t-hard">
-          <div class="pyramid" id="pyramid"></div>
-        </div>
-        <div class="skill-panel" id="tab-soft" role="tabpanel" aria-labelledby="t-soft" hidden>
-          <div class="soft-grid" id="soft-grid"></div>
-        </div>
-        <div class="skill-panel" id="tab-lang" role="tabpanel" aria-labelledby="t-lang" hidden>
-          <div class="lang-list" id="lang-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="contact">
-      <div class="container">
-        <h2 class="contact-title split">Let's build something <span class="accent">together.</span></h2>
-        <div class="contact-flex glass">
-          <div class="contact-box">
-            <h4>Email</h4>
-            <a href="#" data-email class="hover-underline"></a>
-            <h4>Location</h4>
-            <p>Torres Vedras, Portugal</p>
-          </div>
-          <div class="contact-box">
-            <h4>Social</h4>
-            <div id="contact-socials"></div>
-          </div>
-          <div class="contact-box contact-credit">
-            <p>Designed and developed<br />by <span class="accent">Valerii Kravchenko</span></p>
-            <p class="muted">© <span id="year"></span> · <a href="privacy.html" class="hover-underline">Privacy</a> · No cookies</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script src="projects.js"></script>
-  <script src="script.js"></script>
+<script src="projects.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
