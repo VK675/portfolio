@@ -11,7 +11,7 @@ const main = document.querySelector("#project");
 
 // 3. Show it, or a message if the id is missing or wrong
 if (project) {
-  document.title = `${project.title} — Valerii Kravchenko`;
+  document.title = `${project.title}: ${project.category}`;
 
   // Optional fields: add `description` (text) and `features` (list) to a project in projects.js
   const description = project.description ? `<p class="project-desc">${project.description}</p>` : "";
@@ -21,43 +21,48 @@ if (project) {
 
   const tags = project.stack.split(",").map((t) => `<li>${t.trim()}</li>`).join("");
 
+  // The first link is the white pill, the rest are text links
   const links = [
-    project.demo ? `<a class="pill-btn" href="${project.demo}" target="_blank" rel="noopener">Live site ↗</a>` : "",
-    project.download ? `<a class="pill-btn" href="${project.download}">Download APK ↓</a>` : "",
-    project.github ? `<a class="project-btn" href="${project.github}" target="_blank" rel="noopener">Source code ↗</a>` : "",
-  ].join("");
+    project.demo ? { href: project.demo, label: "Visit the site", out: true } : null,
+    project.download ? { href: project.download, label: "Download the APK", out: false } : null,
+    project.github ? { href: project.github, label: "See the code", out: true } : null,
+  ].filter(Boolean)
+    .map((l, i) => `<a class="${i === 0 ? "pill" : "link"}" href="${l.href}"${l.out ? ' target="_blank" rel="noopener"' : ""}>${l.label}</a>`)
+    .join("");
 
-  const picture = project.image
-    ? `<img src="${project.image}" alt="${project.title} screenshot">`
-    : `<span class="emoji">${project.emoji || ""}</span>`;
+  // The picture: a screenshot in a window frame; Folio's app icon; EscoTech (no screenshot) shows its tools
+  const icons = { Kotlin: "kotlin-original", Firebase: "firebase-original", Android: "android-original" };
+  let picture;
+  if (!project.image) {
+    const list = project.stack.split(",").map((t) => icons[t.trim()]).filter(Boolean);
+    picture = `<div class="icons">${list.map((i) => `<span><img src="icons/${i}.svg" alt=""></span>`).join("")}</div>`;
+  } else {
+    picture = `<img src="${project.image}" alt="${project.title}, screenshot">`;
+  }
+  const iconOnly = project.id === "folio";
 
   main.innerHTML = `
-    <div class="container project">
-      <a class="project-back" href="index.html#work">← All projects</a>
-
-      <div class="project-head">
-        <h1>${project.title}</h1>
-        <p class="project-category">${project.category}</p>
-        ${project.status ? `<span class="work-badge">${project.status}</span>` : ""}
-      </div>
-
-      <div class="work-image project-image" style="--cover:${project.cover}">${picture}</div>
-
-      <div class="project-body glass">
-        <div>
+    <div class="wrap">
+      <a class="project-back" href="index.html#work">‹ All projects</a>
+      <div class="project-grid">
+        <div class="project-text">
+          <span class="status status--${project.status === "Private repo" ? "priv" : project.status ? "wip" : "live"}">${project.status || "Live"}</span>
+          <h1>${project.title}</h1>
+          <p class="project-category">${project.category}</p>
           ${description}
-          <h2 class="project-label">Tools & features</h2>
+          <h2 class="project-label">Built with</h2>
           <ul class="project-tags">${tags}</ul>
           ${features}
+          ${links ? `<div class="project-links">${links}</div>` : ""}
         </div>
-        ${links ? `<div class="project-links">${links}</div>` : ""}
+        <figure class="project-shot${iconOnly ? " project-shot--icon" : ""}"><div class="chrome"><i></i><i></i><i></i></div>${picture}</figure>
       </div>
     </div>`;
 } else {
   main.innerHTML = `
-    <div class="container project project-missing">
+    <div class="wrap">
       <h1>Project not found</h1>
-      <p class="muted">This project does not exist or the link is wrong.</p>
-      <a class="pill-btn" href="index.html#work">← See all projects</a>
+      <p class="project-category">This project does not exist or the link is wrong.</p>
+      <div class="project-links"><a class="pill" href="index.html#work">See all projects</a></div>
     </div>`;
 }
