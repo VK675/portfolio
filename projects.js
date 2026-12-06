@@ -111,4 +111,16 @@ const PROJECTS = [
     github: "https://github.com/VK675/SweetWorld",
     demo: "https://sweetworld-six.vercel.app",
   },
+  {
+    id: "wrath",
+    title: "WRATH",
+    category: "PS1-style gothic shooter made in 3 days at a game jam",
+    blurb: "A gory PS1-style shooter, made by our team in 3 days at a game jam.",
+    stack: "C#, Unity, Blender, HTML, CSS",
+    image: "img/web-wrath.jpg",
+    cover: "linear-gradient(135deg, #2c2c2e, #0a0a0a)",
+    status: "Done",
+    github: "https://github.com/EduhxH/WRATH",
+    demo: "https://thewrath.vercel.app/",
+  },
 ];
