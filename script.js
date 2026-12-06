@@ -6,10 +6,12 @@ const CONFIG = {
 };
 
 // "The work": the order of the tiles and their size (xl, l, m or s).
-// xl + l share the first row, three m the second, four s the third.
+// xl + l share the first row, two h the second, three m the third, four s the last.
 const WORK = [
   { id: "eu-explorer", size: "xl" },
   { id: "sunny", size: "l" },
+  { id: "wrath", size: "h" },
+  { id: "jitterforge", size: "h" },
   { id: "escomusic", size: "m" },
   { id: "tutoria-trip", size: "m" },
   { id: "sweetdreams", size: "m" },
