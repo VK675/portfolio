@@ -123,4 +123,16 @@ const PROJECTS = [
     github: "https://github.com/EduhxH/WRATH",
     demo: "https://thewrath.vercel.app/",
   },
+  {
+    id: "jitterforge",
+    title: "jitterforge",
+    category: "Claude skill that builds PS1-style low-poly 3D models in code",
+    blurb: "A Claude skill that builds PS1-style 3D models in code, then checks its own render and fixes it.",
+    stack: "Python, NumPy, Pillow, glTF",
+    image: "img/jitterforge.jpg",
+    cover: "linear-gradient(135deg, #2c2c2e, #0a0a0a)",
+    status: "Done",
+    github: "https://github.com/VK675/jitterforge",
+    demo: "",
+  },
 ];
