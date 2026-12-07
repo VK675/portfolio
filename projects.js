@@ -101,14 +101,14 @@ const PROJECTS = [
   },
   {
     id: "sweetdreams",
-    title: "SweetDreams",
+    title: "Doces & Companhia",
     category: "Website for a fictional company that sells sweets and desserts",
     blurb: "A website for a made-up dessert shop.",
     stack: "HTML, CSS, JavaScript, localStorage",
     image: "img/web-sweetdreams.jpg",
     cover: "linear-gradient(135deg, #2c2c2e, #0a0a0a)",
     status: "Done",
-    github: "https://github.com/VK675/SweetWorld",
+    github: "https://github.com/VK675/doces-companhia",
     demo: "https://sweetworld-six.vercel.app",
   },
   {
